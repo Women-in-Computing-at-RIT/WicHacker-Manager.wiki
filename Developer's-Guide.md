@@ -166,7 +166,12 @@ Endpoint format:
 2. Check permissions
 3. Call helper functions
 4. Return
-***
+
+### Unit Tests
+The current state of the application has very minimal unit tests as development was rushed. Please consider adding unit tests for all future code changes within the tests folder. These will be run as part of our github actions to try and ensure no inadvertant bugs are introduced to the application. 
+
+The current controller tests can be used as examples for how to mock objects for your tests
+
 
 ## Data Storage
 
@@ -206,8 +211,17 @@ To make life easy on ourselves we use Auth0 for authentication on both the front
 ## GitHub
 
 ### Actions / Build Pipeline
+We have two actions in github:
+api.yaml - Builds and runs unit tests on api. This will run on every push
+publishImages.yaml - builds and pushes docker images to the container registry, will run on every push to main (i.e. - approved PR)
 
 ### Standards
+To protect ourselves, we require all code changes to be reviewed by at least 1 person familiar with the application that did not write the code. This includes administrators on the repository along with the initial creators and any subsequent webmasters.
+
+For development, please create feature branches off of main and then open up Pull Requests back to main to get your code into production. All code must be tested locally before the PR is looked at to try and eliminate bugs. Our unit tests are not robust right now so manual testing is very important
+
+### Container Registry
+We use the Github Container Registry as persistent public storage for our docker images. We hold one image for the ui and one for the api. 
 
 ***
 
