@@ -87,7 +87,7 @@ Most local development is dependent on running the applications on your computer
             4. Run `npm start`
             5. Application should start running on `http://localhost:3000`
         3. Database
-            1. ***NOTE TO ALEX TO ACTUALLY DO THIS ASAP***
+            1. You can lookup the docker commands to run the docker container as a single container or remove all other elements of the docker-compose.yml aside from the database service
         4. Backend
             1. Navigate to `/api`
             2. Open `/src/server.py`
@@ -154,36 +154,60 @@ Our users will likely be very technical. As such, try not to include any console
 ### Documentation
 
 #### Swagger
+To make life easier for future developers, please provide swagger docs for all new endpoints and update existing docs as needed. The format can be finicky, try to pattern match as much as possible.
+
+Swagger page can be served up from the backend at the path "/docs/swagger"
 
 ### Development
+All endpoints are within the controller folder, endpoints should be kept relatively small with calls to relevant-named services so future developers can see what the purpose of the code is at a glance. Endpoints call methods in the data directory which setup and process responses from our persistent data storage. If you would like to interact with the database we use the functions held in db/db_utils. If you need to interact with s3, those functions are held in utils/aws. 
 
+Endpoint format:
+1. Authenticate payload
+2. Check permissions
+3. Call helper functions
+4. Return
 ***
 
 ## Data Storage
 
 ### General
+We store persistent data in two places: a mysql database and s3 buckets. The s3 buckets are currently just used for resumes with everything else being stored in the database.
+
+Important Dev Note:
+For identifying users, both user id and auth0 id are unique to users. Auth0 id is considered more sensitive and is typically used to identify a User, while user id is used when linking users to other tables
 
 ### Database Schema
+PDF as of v1.0 can be found here - https://drive.google.com/file/d/13RhU7bKRbpWzV8v6u0zpWvNR_Am8cWPn/view?usp=drive_link
+Diagram itself for editing can be found here but I can't seem to find exactly where that file lives so good luck with permissions - https://drive.google.com/file/d/1dNOzpJAHBnJuPfcUaCW176DU-cttzI6F/view?usp=drive_link
 
 ### Database Migrations
+When changes are made to the database they need migration files. This involves creating a script to make your changes in an "up" file, as well as a script to remove your changes in a "down" file. This lets us keep our database structure documented and standardizes changes. Migration files can be found in db/migration/scripts and are named with the date and a small title describing the changes
 
 ### S3 / Resumes
-
-***
+Hacker resumes are stored in S3 based on userID, make sure the bucket corresponds to the current year
 
 ## Permissions
+We break out permissions by data and type of access. Here are how things stand as of right now -
+Data:
+* Hackers
+* Permissions
+* CheckIn
+* Statistics
+* Console (the admin side of WiCHackManager)
+Type of Access:
+* Read
+* Write
 
-***
+This is how we control users level of access within the application and should be modified very carefully
 
 ## Authentication
-
-***
+To make life easy on ourselves we use Auth0 for authentication on both the frontend and backend. On the backend we just need to authenticate the token passed with each request from the frontend. We can get a user's auth0_id from this request which will allow us to uniquely identify the user who made each request
 
 ## GitHub
 
 ### Actions / Build Pipeline
 
-### Stadards
+### Standards
 
 ***
 
