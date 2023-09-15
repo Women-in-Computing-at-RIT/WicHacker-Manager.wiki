@@ -134,7 +134,7 @@ Permissions can be added manually by modifying the user permission linking table
 ### Infrastructure
 Eventually, we will be creating a terraform (or some other infrastructure tool) script that will create the environment for us. Until then, it's a manual process
 
-Note to Alex: add more detail to this section as it is currently quite vague
+Note to Alex: add more detail to this section as it is currently quite vague. Until this is updated the advice for everything is to try and match the previous setup to the best of your ability and reach out if you have any questions
 
 #### IAM roles
 Highly suggested to steal these from the prior year's AWS account as they are very confusing if you have not done it before.
