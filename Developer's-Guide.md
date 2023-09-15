@@ -126,10 +126,9 @@ output=json
 5. Navigate to https://apply.wichacks.io and verify
 
 ### Initial Permissions
+At the moment we do have the unfortunate need to manually add the first "admin" to WiCHackerManager. This admin can then work on adding permissions to other users once we get the permissions portal set up.
 
-# NOTE TO ALEX TO IMPLEMENT AND WRITE THIS ASAP
-
-***
+Permissions can be added manually by modifying the user permission linking table in the database to link a user id to a specific permission.
 
 ## Frontend
 
