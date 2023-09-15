@@ -23,6 +23,7 @@ The most important priority of the WiCHacker-Manager is to try and future-proof 
 - IAM - permissions
 - RDS - database
 - Cloudwatch - viewing logs
+- KMS - key management service
 
 **DNS Updates:**
 - Cloudflare 
@@ -125,10 +126,29 @@ output=json
 4. Run `docker-compose -f prod-docker-compose.yml up -d`
 5. Navigate to https://apply.wichacks.io and verify
 
-### Initial Permissions
+#### Permissions
 At the moment we do have the unfortunate need to manually add the first "admin" to WiCHackerManager. This admin can then work on adding permissions to other users once we get the permissions portal set up.
 
 Permissions can be added manually by modifying the user permission linking table in the database to link a user id to a specific permission.
+
+### Infrastructure
+Welcome to the fun, fun world of IAM roles - they are a blessing and a pain and how AWS handles permissions
+
+Eventually, we will be creating a terraform (or some other infrastructure tool) script that will create the environment for us. Until then, it's a manual process
+
+#### IAM roles
+Highly suggested to steal these from the prior year's AWS account as they are very confusing if you have not done it before.
+
+If you cannot copy the IAM roles, settle in because you're going for a ride. Every interaction between users/S3 buckets, as well as Users/Secrets Ec2s/Databses can be handled via an IAM role. You'll have to google around to figure out exactly how to set these up until we save the IAM roles as JSON docs somewhere - I am sorry I cannot be of more help.
+
+#### EC2
+EC2's can be launched with their own security groups which allows us to restrict the requests coming in and out. Please restrict all non-necessary traffic to these instances to prevent unauthorized access.
+
+#### Database
+If we can afford an RDS instance that's great and highly preferred, if not running a docker container with a database on an EC2 is a very much disliked alternative. The database should only be accessible from the EC2 where the API is running. All other requests should be blocked
+
+#### S3 Buckets
+You'll have to create a new bucket for each year of WiCHacks so we can differentiate resumes
 
 ## Frontend
 
