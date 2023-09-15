@@ -132,9 +132,9 @@ At the moment we do have the unfortunate need to manually add the first "admin" 
 Permissions can be added manually by modifying the user permission linking table in the database to link a user id to a specific permission.
 
 ### Infrastructure
-Welcome to the fun, fun world of IAM roles - they are a blessing and a pain and how AWS handles permissions
-
 Eventually, we will be creating a terraform (or some other infrastructure tool) script that will create the environment for us. Until then, it's a manual process
+
+Note to Alex: add more detail to this section as it is currently quite vague
 
 #### IAM roles
 Highly suggested to steal these from the prior year's AWS account as they are very confusing if you have not done it before.
