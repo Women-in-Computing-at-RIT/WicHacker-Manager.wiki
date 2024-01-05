@@ -212,12 +212,14 @@ Hacker resumes are stored in S3 based on userID, make sure the bucket correspond
 
 ## Permissions
 We break out permissions by data and type of access. Here are how things stand as of right now -
+
 Data:
 * Hackers
 * Permissions
 * CheckIn
 * Statistics
 * Console (the admin side of WiCHackManager)
+
 Type of Access:
 * Read
 * Write
