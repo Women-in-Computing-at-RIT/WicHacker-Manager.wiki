@@ -224,6 +224,10 @@ Type of Access:
 * Read
 * Write
 
+### Editing Permissions
+
+To edit permissions, you will modify the UserPermissions table. To make someone an admin, you will need to add 9 lines per admin. Each `permission_id` (10-18) paired with their `user_id`(which you can retrieve from the Users table). You may do this for as many users as you would like.
+
 This is how we control users level of access within the application and should be modified very carefully
 
 ## Authentication
